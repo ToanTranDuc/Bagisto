@@ -10,7 +10,6 @@ use Webkul\Admin\Http\Controllers\Marketing\Promotions\CartRuleCouponController;
 use Webkul\Admin\Http\Controllers\Marketing\Promotions\CatalogRuleController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SearchSynonymController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SearchTermController;
-use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SitemapController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\URLRewriteController;
 
 /**
@@ -185,19 +184,6 @@ Route::prefix('marketing')->group(function () {
             Route::delete('edit/{id}', 'destroy')->name('admin.marketing.search_seo.search_synonyms.delete');
 
             Route::post('mass-delete', 'massDestroy')->name('admin.marketing.search_seo.search_synonyms.mass_delete');
-        });
-
-        /**
-         * Sitemaps routes.
-         */
-        Route::controller(SitemapController::class)->prefix('sitemaps')->group(function () {
-            Route::get('', 'index')->name('admin.marketing.search_seo.sitemaps.index');
-
-            Route::post('create', 'store')->name('admin.marketing.search_seo.sitemaps.store');
-
-            Route::put('edit', 'update')->name('admin.marketing.search_seo.sitemaps.update');
-
-            Route::delete('edit/{id}', 'destroy')->name('admin.marketing.search_seo.sitemaps.delete');
         });
     });
 });

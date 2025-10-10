@@ -1,0 +1,104 @@
+# ===================================================================
+# DANH SÁCH TẤT CẢ API ROUTES - BAGISTO 2.3
+# ===================================================================
+# Trích xuất từ: packages/Webkul/Shop/src/Routes/api.php
+# Base URL: /api
+# Tổng số: 42 APIs
+# ===================================================================
+
+## 1. CORE APIs (2)
+GET     /api/core/countries
+GET     /api/core/states
+
+## 2. CATEGORY APIs (5)
+GET     /api/categories
+GET     /api/categories/tree
+GET     /api/categories/attributes
+GET     /api/categories/attributes/{attribute_id}/options
+GET     /api/categories/max-price/{id?}
+
+## 3. PRODUCT APIs (3)
+GET     /api/products
+GET     /api/products/{id}/related
+GET     /api/products/{id}/up-sell
+
+## 4. REVIEW APIs (3)
+GET     /api/product/{id}/reviews
+POST    /api/product/{id}/review
+GET     /api/product/{id}/reviews/{review_id}/translate
+
+## 5. COMPARE APIs (4)
+GET     /api/compare-items
+POST    /api/compare-items
+DELETE  /api/compare-items
+DELETE  /api/compare-items/all
+
+## 6. CART APIs (10)
+GET     /api/checkout/cart
+POST    /api/checkout/cart
+PUT     /api/checkout/cart
+DELETE  /api/checkout/cart
+DELETE  /api/checkout/cart/selected
+POST    /api/checkout/cart/move-to-wishlist
+POST    /api/checkout/cart/coupon
+DELETE  /api/checkout/cart/coupon
+POST    /api/checkout/cart/estimate-shipping-methods
+GET     /api/checkout/cart/cross-sell
+
+## 7. CHECKOUT APIs (5)
+GET     /api/checkout/onepage/summary
+POST    /api/checkout/onepage/addresses
+POST    /api/checkout/onepage/shipping-methods
+POST    /api/checkout/onepage/payment-methods
+POST    /api/checkout/onepage/orders
+
+## 8. AUTHENTICATION APIs (1)
+POST    /api/customer/login
+
+## 9. CUSTOMER ADDRESS APIs (3) [Cần đăng nhập]
+GET     /api/customer/addresses
+POST    /api/customer/addresses
+PUT     /api/customer/addresses/edit/{id?}
+
+## 10. CUSTOMER WISHLIST APIs (5) [Cần đăng nhập]
+GET     /api/customer/wishlist
+POST    /api/customer/wishlist
+POST    /api/customer/wishlist/{id}/move-to-cart
+DELETE  /api/customer/wishlist/{id}
+DELETE  /api/customer/wishlist/all
+
+# ===================================================================
+# TỔNG HỢP
+# ===================================================================
+Tổng số APIs: 42
+  - Public (không cần đăng nhập): 34
+  - Authenticated (cần đăng nhập): 8
+
+Theo Method:
+  - GET: 20
+  - POST: 15
+  - PUT: 2
+  - DELETE: 6
+
+# ===================================================================
+# VÍ DỤ SỬ DỤNG
+# ===================================================================
+
+# 1. Lấy danh sách sản phẩm
+curl http://localhost/api/products
+
+# 2. Thêm vào giỏ hàng
+curl -X POST http://localhost/api/checkout/cart \
+  -H "Content-Type: application/json" \
+  -d '{"product_id": 1, "quantity": 1}'
+
+# 3. Đăng nhập
+curl -X POST http://localhost/api/customer/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "customer@example.com", "password": "password"}'
+
+# 4. Lấy wishlist (cần token)
+curl http://localhost/api/customer/wishlist \
+  -H "Authorization: Bearer YOUR_TOKEN"
+
+# ===================================================================

@@ -1,0 +1,7 @@
+﻿
+In Container.php line 1216:
+                                                                                                                                                                                        
+  Target [Webkul\GDPR\Contracts\GDPRDataRequest] is not instantiable while building [Illuminate\Foundation\Console\RouteListCommand, Webkul\Admin\Http\Controllers\Customers\GDPRContr  
+  oller].                                                                                                                                                                               
+                                                                                                                                                                                        
+

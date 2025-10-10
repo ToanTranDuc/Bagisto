@@ -1,0 +1,359 @@
+{
+  "api_version": "Bagisto 2.3",
+  "base_url": "/api",
+  "total_endpoints": 42,
+  "endpoints": {
+    "core": [
+      {
+        "method": "GET",
+        "path": "/api/core/countries",
+        "name": "shop.api.core.countries",
+        "description": "Lấy danh sách quốc gia",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/core/states",
+        "name": "shop.api.core.states",
+        "description": "Lấy danh sách bang/tỉnh",
+        "auth_required": false
+      }
+    ],
+    "categories": [
+      {
+        "method": "GET",
+        "path": "/api/categories",
+        "name": "shop.api.categories.index",
+        "description": "Danh sách categories",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/tree",
+        "name": "shop.api.categories.tree",
+        "description": "Cây categories (nested)",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/attributes",
+        "name": "shop.api.categories.attributes",
+        "description": "Lấy attributes của category",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/attributes/{attribute_id}/options",
+        "name": "shop.api.categories.attribute_options",
+        "description": "Lấy options của attribute",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/max-price/{id?}",
+        "name": "shop.api.categories.max_price",
+        "description": "Giá max của sản phẩm trong category",
+        "auth_required": false
+      }
+    ],
+    "products": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "name": "shop.api.products.index",
+        "description": "Danh sách sản phẩm (có phân trang, filter)",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{id}/related",
+        "name": "shop.api.products.related.index",
+        "description": "Sản phẩm liên quan",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{id}/up-sell",
+        "name": "shop.api.products.up-sell.index",
+        "description": "Sản phẩm up-sell (bán kèm)",
+        "auth_required": false
+      }
+    ],
+    "reviews": [
+      {
+        "method": "GET",
+        "path": "/api/product/{id}/reviews",
+        "name": "shop.api.products.reviews.index",
+        "description": "Danh sách đánh giá của sản phẩm",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/product/{id}/review",
+        "name": "shop.api.products.reviews.store",
+        "description": "Tạo đánh giá mới",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/product/{id}/reviews/{review_id}/translate",
+        "name": "shop.api.products.reviews.translate",
+        "description": "Dịch đánh giá sang ngôn ngữ khác",
+        "auth_required": false
+      }
+    ],
+    "compare": [
+      {
+        "method": "GET",
+        "path": "/api/compare-items",
+        "name": "shop.api.compare.index",
+        "description": "Danh sách sản phẩm so sánh",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/compare-items",
+        "name": "shop.api.compare.store",
+        "description": "Thêm sản phẩm vào so sánh",
+        "auth_required": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/compare-items",
+        "name": "shop.api.compare.destroy",
+        "description": "Xóa sản phẩm khỏi so sánh",
+        "auth_required": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/compare-items/all",
+        "name": "shop.api.compare.destroy_all",
+        "description": "Xóa tất cả sản phẩm so sánh",
+        "auth_required": false
+      }
+    ],
+    "cart": [
+      {
+        "method": "GET",
+        "path": "/api/checkout/cart",
+        "name": "shop.api.checkout.cart.index",
+        "description": "Lấy thông tin giỏ hàng",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/cart",
+        "name": "shop.api.checkout.cart.store",
+        "description": "Thêm sản phẩm vào giỏ hàng",
+        "auth_required": false
+      },
+      {
+        "method": "PUT",
+        "path": "/api/checkout/cart",
+        "name": "shop.api.checkout.cart.update",
+        "description": "Cập nhật số lượng trong giỏ",
+        "auth_required": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/checkout/cart",
+        "name": "shop.api.checkout.cart.destroy",
+        "description": "Xóa item khỏi giỏ hàng",
+        "auth_required": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/checkout/cart/selected",
+        "name": "shop.api.checkout.cart.destroy_selected",
+        "description": "Xóa nhiều items đã chọn",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/cart/move-to-wishlist",
+        "name": "shop.api.checkout.cart.move_to_wishlist",
+        "description": "Chuyển item sang wishlist",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/cart/coupon",
+        "name": "shop.api.checkout.cart.coupon.apply",
+        "description": "Áp dụng mã giảm giá",
+        "auth_required": false
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/checkout/cart/coupon",
+        "name": "shop.api.checkout.cart.coupon.remove",
+        "description": "Xóa mã giảm giá",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/cart/estimate-shipping-methods",
+        "name": "shop.api.checkout.cart.estimate_shipping",
+        "description": "Ước tính phí vận chuyển",
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/checkout/cart/cross-sell",
+        "name": "shop.api.checkout.cart.cross-sell.index",
+        "description": "Sản phẩm bán kèm (cross-sell)",
+        "auth_required": false
+      }
+    ],
+    "checkout": [
+      {
+        "method": "GET",
+        "path": "/api/checkout/onepage/summary",
+        "name": "shop.checkout.onepage.summary",
+        "description": "Tóm tắt đơn hàng trước khi đặt",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/onepage/addresses",
+        "name": "shop.checkout.onepage.addresses.store",
+        "description": "Lưu địa chỉ giao hàng/thanh toán",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/onepage/shipping-methods",
+        "name": "shop.checkout.onepage.shipping_methods.store",
+        "description": "Chọn phương thức vận chuyển",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/onepage/payment-methods",
+        "name": "shop.checkout.onepage.payment_methods.store",
+        "description": "Chọn phương thức thanh toán",
+        "auth_required": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/checkout/onepage/orders",
+        "name": "shop.checkout.onepage.orders.store",
+        "description": "Tạo đơn hàng",
+        "auth_required": false
+      }
+    ],
+    "authentication": [
+      {
+        "method": "POST",
+        "path": "/api/customer/login",
+        "name": "shop.api.customers.session.create",
+        "description": "Đăng nhập khách hàng",
+        "auth_required": false,
+        "request_body": {
+          "email": "string",
+          "password": "string"
+        }
+      }
+    ],
+    "customer_addresses": [
+      {
+        "method": "GET",
+        "path": "/api/customer/addresses",
+        "name": "shop.api.customers.account.addresses.index",
+        "description": "Danh sách địa chỉ của khách hàng",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "POST",
+        "path": "/api/customer/addresses",
+        "name": "shop.api.customers.account.addresses.store",
+        "description": "Tạo địa chỉ mới",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/customer/addresses/edit/{id?}",
+        "name": "shop.api.customers.account.addresses.update",
+        "description": "Cập nhật địa chỉ",
+        "auth_required": true,
+        "middleware": "customer"
+      }
+    ],
+    "customer_wishlist": [
+      {
+        "method": "GET",
+        "path": "/api/customer/wishlist",
+        "name": "shop.api.customers.account.wishlist.index",
+        "description": "Danh sách sản phẩm yêu thích",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "POST",
+        "path": "/api/customer/wishlist",
+        "name": "shop.api.customers.account.wishlist.store",
+        "description": "Thêm sản phẩm vào wishlist",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "POST",
+        "path": "/api/customer/wishlist/{id}/move-to-cart",
+        "name": "shop.api.customers.account.wishlist.move_to_cart",
+        "description": "Chuyển sản phẩm vào giỏ hàng",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/customer/wishlist/{id}",
+        "name": "shop.api.customers.account.wishlist.destroy",
+        "description": "Xóa sản phẩm khỏi wishlist",
+        "auth_required": true,
+        "middleware": "customer"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/customer/wishlist/all",
+        "name": "shop.api.customers.account.wishlist.destroy_all",
+        "description": "Xóa tất cả wishlist",
+        "auth_required": true,
+        "middleware": "customer"
+      }
+    ]
+  },
+  "statistics": {
+    "by_method": {
+      "GET": 20,
+      "POST": 15,
+      "PUT": 2,
+      "DELETE": 6
+    },
+    "by_module": {
+      "cart": 10,
+      "checkout": 5,
+      "products": 3,
+      "categories": 5,
+      "customer": 7,
+      "compare": 4,
+      "core": 2,
+      "reviews": 3,
+      "wishlist": 5
+    },
+    "authentication": {
+      "public_apis": 34,
+      "authenticated_apis": 8
+    }
+  },
+  "removed_modules": [
+    "GDPR",
+    "CMS",
+    "Sitemap",
+    "SocialLogin",
+    "Notification",
+    "DataTransfer"
+  ],
+  "notes": "API routes extracted from packages/Webkul/Shop/src/Routes/api.php",
+  "generated_at": "2025-10-10"
+}

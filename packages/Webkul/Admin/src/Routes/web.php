@@ -30,9 +30,9 @@ Route::group(['middleware' => ['admin', NoCacheMiddleware::class], 'prefix' => c
     require 'marketing-routes.php';
 
     /**
-     * CMS routes.
+     * CMS routes - Removed (module disabled)
      */
-    require 'cms-routes.php';
+    // require 'cms-routes.php';
 
     /**
      * Reporting routes.

@@ -1,0 +1,42 @@
+STT,Method,Endpoint,Category,Auth Required,Description
+1,GET,/api/core/countries,Core,No,Lay danh sach quoc gia
+2,GET,/api/core/states,Core,No,Lay danh sach bang/tinh
+3,GET,/api/categories,Category,No,Danh sach categories
+4,GET,/api/categories/tree,Category,No,Cay categories (nested)
+5,GET,/api/categories/attributes,Category,No,Lay attributes cua category
+6,GET,/api/categories/attributes/{attribute_id}/options,Category,No,Lay options cua attribute
+7,GET,/api/categories/max-price/{id?},Category,No,Gia max cua san pham
+8,GET,/api/products,Product,No,Danh sach san pham
+9,GET,/api/products/{id}/related,Product,No,San pham lien quan
+10,GET,/api/products/{id}/up-sell,Product,No,San pham up-sell
+11,GET,/api/product/{id}/reviews,Review,No,Danh sach danh gia
+12,POST,/api/product/{id}/review,Review,No,Tao danh gia moi
+13,GET,/api/product/{id}/reviews/{review_id}/translate,Review,No,Dich danh gia
+14,GET,/api/compare-items,Compare,No,Danh sach so sanh
+15,POST,/api/compare-items,Compare,No,Them vao so sanh
+16,DELETE,/api/compare-items,Compare,No,Xoa khoi so sanh
+17,DELETE,/api/compare-items/all,Compare,No,Xoa tat ca so sanh
+18,GET,/api/checkout/cart,Cart,No,Lay thong tin gio hang
+19,POST,/api/checkout/cart,Cart,No,Them san pham vao gio
+20,PUT,/api/checkout/cart,Cart,No,Cap nhat gio hang
+21,DELETE,/api/checkout/cart,Cart,No,Xoa item khoi gio
+22,DELETE,/api/checkout/cart/selected,Cart,No,Xoa nhieu items da chon
+23,POST,/api/checkout/cart/move-to-wishlist,Cart,No,Chuyen sang wishlist
+24,POST,/api/checkout/cart/coupon,Cart,No,Ap dung ma giam gia
+25,DELETE,/api/checkout/cart/coupon,Cart,No,Xoa ma giam gia
+26,POST,/api/checkout/cart/estimate-shipping-methods,Cart,No,Uoc tinh phi ship
+27,GET,/api/checkout/cart/cross-sell,Cart,No,San pham ban kem
+28,GET,/api/checkout/onepage/summary,Checkout,No,Tom tat don hang
+29,POST,/api/checkout/onepage/addresses,Checkout,No,Luu dia chi
+30,POST,/api/checkout/onepage/shipping-methods,Checkout,No,Chon phuong thuc ship
+31,POST,/api/checkout/onepage/payment-methods,Checkout,No,Chon phuong thuc thanh toan
+32,POST,/api/checkout/onepage/orders,Checkout,No,Tao don hang
+33,POST,/api/customer/login,Auth,No,Dang nhap khach hang
+34,GET,/api/customer/addresses,Customer,Yes,Danh sach dia chi
+35,POST,/api/customer/addresses,Customer,Yes,Tao dia chi moi
+36,PUT,/api/customer/addresses/edit/{id?},Customer,Yes,Cap nhat dia chi
+37,GET,/api/customer/wishlist,Customer,Yes,Danh sach yeu thich
+38,POST,/api/customer/wishlist,Customer,Yes,Them vao wishlist
+39,POST,/api/customer/wishlist/{id}/move-to-cart,Customer,Yes,Chuyen vao gio hang
+40,DELETE,/api/customer/wishlist/{id},Customer,Yes,Xoa khoi wishlist
+41,DELETE,/api/customer/wishlist/all,Customer,Yes,Xoa tat ca wishlist
